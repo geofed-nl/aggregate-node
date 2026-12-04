@@ -1,17 +1,17 @@
 # geofed aggregate node
 
-Run a node of [geofed](https://github.com/geofed/geofed), the federated local search engine for Dutch gemeenten.
+Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine for Dutch gemeenten.
 
 An **aggregate node** holds no index of its own. Every search on it asks the nodes below it, live, and merges their results. Crawl nodes and other aggregate nodes can hang under it, as deep as needed: Nederland → Noord-Brabant → Vught.
 
-This repository holds only what you need to run one: Docker Compose, Caddy for HTTPS, and a settings file. The software comes from the [geofed](https://github.com/geofed/geofed) image. Click **Use this template** to make your own copy.
+This repository holds only what you need to run one: Docker Compose, Caddy for HTTPS, and a settings file. The software comes from the [geofed](https://github.com/geofed-nl/geofed) image. Click **Use this template** to make your own copy.
 
 ## Start
 
 You need a server with Docker, ports 80 and 443 open, and a DNS name pointing at the server.
 
 ```bash
-git clone https://github.com/geofed/aggregate-node.git && cd aggregate-node
+git clone https://github.com/geofed-nl/aggregate-node.git && cd aggregate-node
 cp .env.example .env      # fill in GEOFED_HOST and GEOFED_ADMIN_PASSWORD
 docker compose up -d
 ```
@@ -30,7 +30,7 @@ On **Status**, nodes that chose this one as their parent appear under **Aanmeldi
 
 ## Under a domain
 
-If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed/geofed/blob/main/docs/DEPLOY.md).
+If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed-nl/geofed/blob/main/docs/DEPLOY.md).
 
 ## Keep it running
 
