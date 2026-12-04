@@ -1,6 +1,6 @@
 # geofed aggregate node
 
-Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine for Dutch gemeenten.
+Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine.
 
 An **aggregate node** holds no index of its own. Every search on it asks the nodes below it, live, and merges their results. Crawl nodes and other aggregate nodes can hang under it, as deep as needed: Nederland → Noord-Brabant → Vught.
 
