@@ -28,6 +28,18 @@ Click **Inloggen** with the password from `.env`, then go to **Instellingen**:
 
 On **Status**, nodes that chose this one as their parent appear under **Aanmeldingen**. Click **Toevoegen** to include them (under a domain this happens automatically).
 
+## Day to day
+
+Logged in, you see what visitors don't:
+
+- **Status:** every node below this one, checked live: online, offline or slow, with its answer time and who runs it.
+- **Status → Gemist:** searches on this node of the last 30 days that found nothing or little, with what people searched next. Only counted per day: no IP addresses, nothing about who searched. The **Contact** page tells visitors this.
+- **Instellingen → Systeem:** the geofed version and the commit it was built from, memory, searches and answer times since the start, and the usual answer time of each node below.
+
+## Settings
+
+`.env.example` lists every setting; the optional ones are commented out with their defaults. A setting only reaches the node if `docker-compose.yml` lists it under `environment`, so add a line there for anything new.
+
 ## Under a domain
 
 If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed-nl/geofed/blob/main/docs/DEPLOY.md).
@@ -36,10 +48,10 @@ If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives 
 
 | | |
 |---|---|
-| Update | `docker compose pull && docker compose up -d` |
+| Update | `docker compose pull && docker compose up -d`. **Instellingen → Systeem** shows the commit you run |
 | Logs | `docker compose logs -f geofed` |
-| Back up | the `data` volume (index, settings, region, crawl list) |
-| Change the password | edit `.env`, then `docker compose up -d` |
+| Back up | the `data` volume: settings, region, the nodes below it (`children.json`) and the admin password |
+| Change a setting or the password | edit `.env`, then `docker compose up -d` |
 
 ## License
 

@@ -1,4 +1,5 @@
 # A geofed aggregate node with automatic HTTPS. Settings go in .env (copy .env.example).
+# A setting in .env only reaches the node if it is listed under environment below.
 services:
   geofed:
     image: ghcr.io/geofed-nl/geofed:latest
@@ -12,6 +13,12 @@ services:
       GEOFED_NODE_ID: ${GEOFED_NODE_ID:-}
       GEOFED_SEEDS: ${GEOFED_SEEDS:-}
       GEOFED_ADMIN_PASSWORD: ${GEOFED_ADMIN_PASSWORD:?set GEOFED_ADMIN_PASSWORD in .env (at least 10 characters)}
+      # optional; the defaults are geofed's own (see .env.example)
+      GEOFED_TIMEOUT: ${GEOFED_TIMEOUT:-2.0}
+      GEOFED_GOSSIP_INTERVAL: ${GEOFED_GOSSIP_INTERVAL:-1.0}
+      GEOFED_FAIL_AFTER: ${GEOFED_FAIL_AFTER:-5.0}
+      GEOFED_RESULT_CACHE: ${GEOFED_RESULT_CACHE:-256}
+      GEOFED_LOG: ${GEOFED_LOG:-INFO}
     volumes:
       - data:/data
   caddy:
